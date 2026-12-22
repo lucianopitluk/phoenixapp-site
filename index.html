@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phoenix: your repair shop in 3D</title>
-<meta name="description" content="Phoenix is the garage app for auto repair shops. Every client's car in 3D, every part with its own status, notes and before and after photos.">
+<meta name="description" content="Phoenix is the garage app for auto repair shops. Every client's car in 3D, every part with its own status, notes and before and after photos, and a live link the car's owner can follow.">
 <meta name="theme-color" content="#070708">
 <meta property="og:title" content="Phoenix: your repair shop in 3D">
 <meta property="og:description" content="Every client's car parked in your own garage, every part with its status and its before and after photos.">
@@ -17,7 +17,7 @@
 
 <header class="nav">
   <a class="brand" href="index.html"><img src="img/bird.png" alt="" width="64" height="64">Phoenix</a>
-  <nav class="links"><a href="#how">How it works</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <nav class="links"><a href="#how">How it works</a><a href="#live">Live link</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
   <a class="btn amber" href="#get">Download</a>
 </header>
 
@@ -52,6 +52,7 @@
 <div class="backdrop" aria-hidden="true">
   <div class="layer garage"><picture><source media="(max-width: 880px)" srcset="img/web/garage_tall.jpg"><img src="img/web/garage.jpg" alt="" fetchpriority="low"></picture></div>
   <div class="layer parts"><img src="img/web/parts.jpg" alt="" fetchpriority="low"></div>
+  <div class="layer back"><picture><source media="(max-width: 880px)" srcset="img/web/garage_tall.jpg"><img src="img/web/garage.jpg" alt="" fetchpriority="low"></picture></div>
   <div class="layer street"><picture><source media="(max-width: 880px)" srcset="img/web/street_tall.jpg"><img src="img/web/street.jpg" alt="" fetchpriority="low"></picture></div>
 </div>
 
@@ -80,6 +81,24 @@
         <span class="chip"><i style="background:#3ecf6e"></i>Completed</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- The live repair link (2026-12-22): the picture is the real owner's page with made up work on it
+     (phoenix-3d-tools\live_web_img.mjs), taken while the tire the mechanic just marked lights up. -->
+<section class="scene live" id="live">
+  <div class="in">
+    <div class="txt">
+      <span class="eyebrow"><i class="dot"></i>Live repair link</span>
+      <h2>Your client watches<br>the repair, <em>live.</em></h2>
+      <p>Send the car's owner one link. They see their car, every part's status, your notes and your photos, the moment you change them. No app to install, and no more calls asking if the car is ready.</p>
+      <ul class="ticks">
+        <li>Share it from the car's page in one tap</li>
+        <li>Opens in any browser, on a phone or a computer</li>
+        <li>Stop sharing and the link closes</li>
+      </ul>
+    </div>
+    <div class="ph"><div class="frame"><img src="img/web/app_live.jpg" alt="The car owner's live page: the car, the work in progress and the part just marked" width="660" height="1434" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -151,7 +170,7 @@
 // The garage behind the page: each next picture fades in while the top of its part of the page passes the middle of the screen
 (() => {
   const layers = [...document.querySelectorAll('.backdrop .layer')];
-  const parts = ['how', 'parts', 'get'].map((id) => document.getElementById(id));
+  const parts = ['how', 'parts', 'live', 'get'].map((id) => document.getElementById(id));
   let queued = false;
   const update = () => {
     queued = false;
