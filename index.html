@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix: your repair shop in 3D</title>
+<meta name="description" content="Phoenix is the garage app for auto repair shops. Every client's car in 3D, every part with its own status, notes and before and after photos.">
+<meta name="theme-color" content="#070708">
+<meta property="og:title" content="Phoenix: your repair shop in 3D">
+<meta property="og:description" content="Every client's car parked in your own garage, every part with its status and its before and after photos.">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" as="image" href="video/intro_desk.jpg" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="video/intro_phone.jpg" media="(max-aspect-ratio: 9/10)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html"><img src="img/bird.png" alt="" width="64" height="64">Phoenix</a>
+  <nav class="links"><a href="#how">How it works</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <a class="btn amber" href="#get">Download</a>
+</header>
+
+<!-- The first screen is a film from the app's own 3D (phoenix-3d-tools\film_all.ps1 records it). Once, while the
+     page opens, the garage door rolls up and the eye drives in; then the garage plays on in a loop: the SUV, the
+     sedan, the car opening down to one tire, its status and a photo, and back. Computers and phones each get
+     their own cut. Until it plays (and for people who turn motion off) its first picture stands still. -->
+<section class="hero">
+  <div class="film" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="video/intro_phone.jpg"><img class="still" src="video/intro_desk.jpg" alt="" fetchpriority="high"></picture>
+    <video class="intro" muted playsinline preload="auto" disablepictureinpicture></video>
+    <video class="loop" muted playsinline loop preload="auto" disablepictureinpicture></video>
+  </div>
+  <div class="shade"></div>
+  <div class="low"></div>
+  <div class="copy">
+    <span class="eyebrow">For auto repair shops</span>
+    <h1>Your repair shop, <em class="nw">in 3D.</em></h1>
+    <p class="lead">Every client's car parked in your own garage, every part with its status and its photos.</p>
+    <!-- the store links go in these two buttons the day the app is live. iPad, Mac and Windows get a button only when there is something to download -->
+    <div class="stores">
+      <a class="store" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 4.9h3.2"/><path d="M12 9.2v5.6M9.7 12.6l2.3 2.3 2.3-2.3"/></svg><span><small>Download for</small><b>iPhone</b></span></a>
+      <a class="store" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><circle cx="12" cy="5.1" r="0.5"/><path d="M12 9.2v5.6M9.7 12.6l2.3 2.3 2.3-2.3"/></svg><span><small>Download for</small><b>Android</b></span></a>
+    </div>
+    <p class="soon"><b>Coming soon</b> for iPad, Mac and Windows</p>
+  </div>
+</section>
+
+<!-- One garage behind the whole page below the film. It holds still while the page moves over it, and when the
+     next part comes up, its picture (with its own shade) fades in over the last one, so the page reads as one
+     place and never as screens stacked on one another. -->
+<div class="backdrop" aria-hidden="true">
+  <div class="layer garage"><picture><source media="(max-width: 880px)" srcset="img/web/garage_tall.jpg"><img src="img/web/garage.jpg" alt="" fetchpriority="low"></picture></div>
+  <div class="layer parts"><img src="img/web/parts.jpg" alt="" fetchpriority="low"></div>
+  <div class="layer street"><picture><source media="(max-width: 880px)" srcset="img/web/street_tall.jpg"><img src="img/web/street.jpg" alt="" fetchpriority="low"></picture></div>
+</div>
+
+<section class="scene inside" id="how">
+  <div class="in">
+    <span class="eyebrow">Inside the garage</span>
+    <h2>Everything your shop does,<br>in one place.</h2>
+    <div class="phones">
+      <div class="ph"><div class="frame"><img src="img/web/app_home.jpg" alt="Home: the last client's car and the list of clients" width="660" height="1434" loading="lazy"></div><h3>Every client, every car</h3><p>Sedan, SUV, hatchback, pickup, minivan or motorbike, each one in 3D.</p></div>
+      <div class="ph"><div class="frame"><img src="img/web/app_part.jpg" alt="A tire with its status and photos" width="660" height="1434" loading="lazy"></div><h3>Every part, its own status</h3><p>Up to four before and four after photos on each part, with a note.</p></div>
+      <div class="ph"><div class="frame"><img src="img/web/app_history.jpg" alt="The History tab" width="660" height="1434" loading="lazy"></div><h3>A history that writes itself</h3><p>One line per part and per day. Always know what was done, and when.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene parts" id="parts">
+  <div class="in">
+    <div class="txt">
+      <span class="eyebrow">Zoom in</span>
+      <h2>Take the car apart.<br>Tap a part.</h2>
+      <p>Engine, brakes and wheels, suspension, exhaust, cooling and more. The car opens into its parts, so you mark exactly the one you are working on.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:#ef5350"></i>Needs repair</span>
+        <span class="chip"><i style="background:#fda800"></i>Pending</span>
+        <span class="chip"><i style="background:#5b8def"></i>In progress</span>
+        <span class="chip"><i style="background:#3ecf6e"></i>Completed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="fact"><b>No signal? Keep working.</b><span>Changes wait on the phone and go out on their own when the connection is back.</span></div>
+  <div class="fact"><b>Photos in the cloud</b><span>Kept safe and private. Only your account can see them.</span></div>
+  <div class="fact"><b>Three languages</b><span>English, Spanish and Chinese, for you and your team.</span></div>
+  <div class="fact"><b>Your data stays yours</b><span>No ads. Delete your account and everything in it, any time.</span></div>
+</div>
+
+<section class="scene last" id="get">
+  <div class="in">
+    <span class="eyebrow">Download Phoenix</span>
+    <h2>Open your <em>garage.</em></h2>
+    <p class="sub">Get Phoenix on your phone and park your first client's car today.</p>
+    <div class="stores">
+      <a class="store" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 4.9h3.2"/><path d="M12 9.2v5.6M9.7 12.6l2.3 2.3 2.3-2.3"/></svg><span><small>Download for</small><b>iPhone</b></span></a>
+      <a class="store" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><circle cx="12" cy="5.1" r="0.5"/><path d="M12 9.2v5.6M9.7 12.6l2.3 2.3 2.3-2.3"/></svg><span><small>Download for</small><b>Android</b></span></a>
+    </div>
+    <p class="soon"><b>Coming soon</b> for iPad, Mac and Windows</p>
+    <p class="ask">Questions? Write to <a href="mailto:hello@phoenixapp.co">hello@phoenixapp.co</a></p>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="index.html"><img src="img/bird.png" alt="" width="64" height="64">Phoenix</a>
+  <span>&copy; 2026 Phoenix</span>
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:hello@phoenixapp.co">Contact</a></nav>
+</footer>
+
+<script>
+// The film: the drive in plays once, then the garage loop takes over on the very frame it ends.
+// A phone (or any screen taller than wide) gets the tall cut. Nothing moves for people who turn motion off.
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const still = hero.querySelector('.still'), intro = hero.querySelector('.intro'), loop = hero.querySelector('.loop');
+  const tall = matchMedia('(max-aspect-ratio: 9/10)');
+  const cut = () => (tall.matches ? 'phone' : 'desk');
+  let size = cut();
+  const inside = () => { still.src = 'video/loop_' + size + '.jpg'; still.closest('picture').querySelector('source').remove(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { inside(); return; }
+  const start = (v) => { const p = v.play(); if (p) p.catch(() => { if (!loop.classList.contains('on')) inside(); }); };
+  const toLoop = () => {
+    loop.classList.add('on');
+    start(loop);
+  };
+  loop.addEventListener('playing', () => { intro.classList.remove('on'); });
+  intro.addEventListener('playing', () => { intro.classList.add('on'); if (!loop.src) { loop.src = 'video/loop_' + size + '.mp4'; loop.load(); } });
+  intro.addEventListener('ended', toLoop);
+  intro.addEventListener('error', () => { loop.src = 'video/loop_' + size + '.mp4'; toLoop(); });
+  intro.src = 'video/intro_' + size + '.mp4';
+  start(intro);
+  // turned from tall to wide (or back) after the drive: the loop for the new shape, from the same moment
+  tall.addEventListener('change', () => {
+    const s = cut();
+    if (s === size || !loop.classList.contains('on')) return;
+    size = s;
+    const at = loop.currentTime;
+    loop.addEventListener('loadedmetadata', () => { loop.currentTime = at; }, { once: true });
+    loop.src = 'video/loop_' + size + '.mp4';
+    start(loop);
+  });
+  // a hidden page does not need the film
+  document.addEventListener('visibilitychange', () => { const v = loop.classList.contains('on') ? loop : intro; if (document.hidden) v.pause(); else if (!v.ended) start(v); });
+})();
+</script>
+<script>
+// The garage behind the page: each next picture fades in while the top of its part of the page passes the middle of the screen
+(() => {
+  const layers = [...document.querySelectorAll('.backdrop .layer')];
+  const parts = ['how', 'parts', 'get'].map((id) => document.getElementById(id));
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const mid = innerHeight / 2, span = innerHeight * 0.6;
+    for (let i = 1; i < layers.length; i++) layers[i].style.opacity = Math.min(1, Math.max(0, (mid - parts[i].getBoundingClientRect().top) / span + 0.5)).toFixed(3);
+  };
+  const soon = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', soon);
+  update();
+})();
+</script>
+
+</body>
+</html>
